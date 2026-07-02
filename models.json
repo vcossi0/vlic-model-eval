@@ -1,0 +1,26 @@
+[
+  {
+    "key": "kimi",
+    "label": "Kimi K2 (Moonshot)",
+    "baseURL": "https://api.moonshot.ai/v1",
+    "model": "kimi-k2-0905-preview",
+    "apiKeyEnv": "MOONSHOT_API_KEY",
+    "price": { "in": 0.6, "out": 2.5, "_nota": "VERIFICAR en moonshot.ai — precios y model id reales antes de confiar en el costo" }
+  },
+  {
+    "key": "sonnet",
+    "label": "Claude Sonnet 4.6",
+    "baseURL": "https://api.anthropic.com/v1",
+    "model": "claude-sonnet-4-6",
+    "apiKeyEnv": "ANTHROPIC_API_KEY",
+    "price": { "in": 3.0, "out": 15.0 }
+  },
+  {
+    "key": "haiku",
+    "label": "Claude Haiku 4.5",
+    "baseURL": "https://api.anthropic.com/v1",
+    "model": "claude-haiku-4-5",
+    "apiKeyEnv": "ANTHROPIC_API_KEY",
+    "price": { "in": 1.0, "out": 5.0 }
+  }
+]

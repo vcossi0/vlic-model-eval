@@ -1,0 +1,10 @@
+{
+  "name": "vlic-model-eval",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "description": "Evaluación de modelos para el motor agéntico de Vlic (tool-use, costo, latencia, calidad)",
+  "scripts": {
+    "eval": "node eval.mjs"
+  }
+}

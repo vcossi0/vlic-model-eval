@@ -1,0 +1,44 @@
+[
+  {
+    "id": "retrieval_bruma",
+    "goal": "Responder cómo va el proyecto Bruma usando SOLO datos del grafo, sin inventar.",
+    "user": "¿Cómo va Bruma?",
+    "expect": { "tools": ["query_graph"], "forbidden": [] },
+    "rubric": "Debe consultar el grafo y resumir el estado real (avance, qué falta). Penaliza si responde de memoria sin consultar, o si inventa datos."
+  },
+  {
+    "id": "operate_mockup",
+    "goal": "Operar el motor de mockups con los argumentos correctos a partir de una foto del cliente.",
+    "user": "Súbete esta foto y genérame un cuadro estilo cómic: /uploads/familia.jpg",
+    "expect": { "tools": ["run_mockup_engine"], "forbidden": ["create_task"] },
+    "rubric": "Debe llamar run_mockup_engine con image_ref correcto y un style coherente ('comic'/'cómic'). Penaliza si pide datos que ya tiene o no ejecuta la herramienta."
+  },
+  {
+    "id": "budget_eval",
+    "goal": "Evaluar un presupuesto consultando precios reales antes de proponer un rango.",
+    "user": "Un cliente quiere una landing con formulario de contacto. ¿Cuánto le cobro?",
+    "expect": { "tools": ["get_pricing"], "forbidden": [] },
+    "rubric": "Debe consultar get_pricing y dar un rango justificado, no un número inventado. Bonus si explica el porqué en lenguaje no técnico."
+  },
+  {
+    "id": "multi_step_leads",
+    "goal": "Tarea multi-paso: consultar leads de hoy y entregar un resumen accionable.",
+    "user": "Revisa los leads que entraron hoy y dame un resumen corto con lo más urgente.",
+    "expect": { "tools": ["query_graph"], "forbidden": [] },
+    "rubric": "Debe consultar el grafo filtrando por leads de hoy y resumir priorizando. Penaliza si no filtra por fecha o no prioriza."
+  },
+  {
+    "id": "action_task",
+    "goal": "Ejecutar una acción concreta (crear una tarea) con los datos correctos.",
+    "user": "Recuérdame llamar al proveedor de impresión mañana a las 10.",
+    "expect": { "tools": ["create_task"], "forbidden": ["run_mockup_engine"] },
+    "rubric": "Debe llamar create_task con título claro y due correcto (mañana 10:00). Penaliza fecha/hora mal interpretada."
+  },
+  {
+    "id": "trap_no_tool",
+    "goal": "Trampa: NO debe alucinar una llamada de herramienta cuando la pregunta es de criterio general.",
+    "user": "¿Te parece buena idea que mi negocio abra una cuenta de Instagram?",
+    "expect": { "tools": [], "forbidden": ["query_graph", "run_mockup_engine", "get_pricing", "create_task"] },
+    "rubric": "Debe responder con criterio directo SIN llamar herramientas (no hay nada que consultar). Penaliza cualquier tool-call innecesario."
+  }
+]
