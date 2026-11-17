@@ -74,7 +74,7 @@ async function chat(model, messages, tools) {
   const res = await fetch(`${model.baseURL.replace(/\/$/, '')}/chat/completions`, {
     method: 'POST',
     headers: { 'content-type': 'application/json', authorization: `Bearer ${key}` },
-    body: JSON.stringify({ model: model.model, messages, tools, tool_choice: 'auto', max_tokens: 1024 }),
+    body: JSON.stringify({ model: model.model, messages, max_tokens: 1024, ...(tools ? { tools, tool_choice: 'auto' } : {}) }),
   })
   if (!res.ok) throw new Error(`HTTP ${res.status}: ${(await res.text()).slice(0, 200)}`)
   return res.json()
